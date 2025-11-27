@@ -10,8 +10,9 @@ const getKeys = () => {
     amapSecret: localStorage.getItem("AMAP_SECRET") || "",
     llmKey: localStorage.getItem("DEEPSEEK_KEY") || "",
     // Priority: LocalStorage -> Environment Variable (Auto-config)
-    geminiKey: localStorage.getItem("GEMINI_API_KEY") || process.env.API_KEY || ""
-  };
+    // 第 13 行改为:
+    geminiKey: localStorage.getItem("GEMINI_API_KEY") || (typeof process !== 'undefined' ? process.env.API_KEY : '') || ""
+  }
 };
 
 const hasDomesticKeys = () => {

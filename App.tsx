@@ -486,10 +486,10 @@ const LandmarkDetailPage: React.FC<LandmarkDetailProps> = ({ landmark, audioStat
                 </div>
                 <div className="flex gap-2">
                    <button className="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-red-500 transition-colors">
-                      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
                    </button>
                    <button className="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400">
-                      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" /></svg>
                    </button>
                 </div>
              </div>
@@ -841,7 +841,7 @@ const HomeView: React.FC<HomeViewProps> = ({
                              </button>
                              {/* Hidden video element for capture */}
                              <div className={`fixed inset-0 bg-black z-[60] flex flex-col ${videoRef.current?.srcObject ? 'block' : 'hidden'}`}>
-                                 <video ref={videoRef} className="w-full h-full object-cover" autoPlay playsInline muted></video>
+                                 <video ref={videoRef as any} className="w-full h-full object-cover" autoPlay playsInline muted></video>
                                  <div className="absolute bottom-10 left-0 w-full flex justify-center gap-8">
                                      <button onClick={() => { 
                                          const s = videoRef.current?.srcObject as MediaStream; 
@@ -851,7 +851,7 @@ const HomeView: React.FC<HomeViewProps> = ({
                                      <button onClick={handleCapture} className="w-20 h-20 rounded-full bg-white border-4 border-slate-300 flex items-center justify-center shadow-lg"></button>
                                  </div>
                              </div>
-                             <canvas ref={canvasRef} className="hidden" />
+                             <canvas ref={canvasRef as any} className="hidden" />
                          </div>
                      )}
                      
@@ -903,7 +903,7 @@ const HomeView: React.FC<HomeViewProps> = ({
                     
                     {/* Decorative Icon inside placeholder */}
                     <div className="absolute inset-0 flex items-center justify-center opacity-30 text-white">
-                        <svg className="w-12 h-12 transform group-hover:scale-110 transition-transform duration-500" fill="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        <svg className="w-12 h-12 transform group-hover:scale-110 transition-transform duration-500" fill="currentColor" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
                     </div>
                 </div>
                 
@@ -1034,7 +1034,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({
         <div className="mt-12 text-center">
             <p className="text-xs text-slate-300 dark:text-slate-600">TravelPal AI v1.3.0</p>
         </div>
-      </div>
+    </div>
     </div>
 );
 
@@ -1065,8 +1065,8 @@ const App: React.FC = () => {
   // New Inputs for Multimodal
   const [cameraImage, setCameraImage] = useState<string | null>(null);
   const [userQuery, setUserQuery] = useState('');
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null) as React.RefObject<HTMLVideoElement>;
+  const canvasRef = useRef<HTMLCanvasElement>(null) as React.RefObject<HTMLCanvasElement>;
 
   // New Service Integration: Store audio controls
   const audioControlsRef = useRef<{ stop: () => void; pause: () => void; resume: () => void } | null>(null);
@@ -1350,7 +1350,7 @@ const App: React.FC = () => {
   // Helper to resume/pause play from global player
   const toggleAudio = () => {
       if (audioState.playingItemName) {
-          playAudio(audioState.playingItemName, '', null);
+          playAudio(audioState.playingItemName, '', undefined);
       }
   };
 
@@ -1467,9 +1467,7 @@ const App: React.FC = () => {
                      <h2 className="text-xl font-bold text-slate-800 dark:text-white">API Key 设置</h2>
                  </div>
                  <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm space-y-6">
-                     <p className="text-sm text-slate-500 dark:text-slate-400 border-b pb-4 dark:border-slate-700">
-                         请至少配置一组服务 Key。高德+DeepSeek 适合国内使用，Gemini 适合国际网络环境。
-                     </p>
+                     <p className="text-sm text-slate-500 dark:text-slate-400 mb-4 px-1">请至少配置一组服务 Key。高德+DeepSeek 适合国内使用，Gemini 适合国际网络环境。</p>
                      
                      {/* Domestic Section */}
                      <div className="space-y-4">
